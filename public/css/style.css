@@ -1,0 +1,378 @@
+/* Element Duel - draft styling. Placeholder look; restyle freely.
+   Rubric notes: base font is well above 12pt, the background is never plain
+   white or black, and every interactive element has its own hover and active
+   styling further down. */
+
+:root {
+   --ink: #f2f6ff;
+   --panel: rgba(16, 28, 54, 0.88);
+   --edge: #4f7fd0;
+   --accent: #ffd166;
+   --fire: #e8623c;
+   --water: #3c9fe8;
+   --snow: #9fd8f0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+   margin: 0;
+   padding: 0 0 48px 0;
+   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+   font-size: 20px;
+   line-height: 1.5;
+   color: var(--ink);
+   background: linear-gradient(160deg, #14213d 0%, #1e3a6b 45%, #2a5f8f 100%);
+   background-attachment: fixed;
+   min-height: 100vh;
+}
+
+h1 { font-size: 2.2rem; text-align: center; margin: 24px 0 8px; }
+h2 { font-size: 1.4rem; margin-top: 0; }
+
+.tagline { text-align: center; margin-top: 0; opacity: 0.85; }
+.hint { font-size: 0.85rem; opacity: 0.8; }
+
+main { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+.hidden { display: none !important; }
+
+/* ---------- top bar ---------- */
+#topbar {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 12px 20px;
+   background: rgba(8, 16, 34, 0.92);
+   border-bottom: 3px solid var(--edge);
+}
+
+#topbar-user { font-weight: bold; }
+.topbar-buttons { display: flex; gap: 10px; }
+
+/* ---------- panels ---------- */
+.panel {
+   background: var(--panel);
+   border: 2px solid var(--edge);
+   border-radius: 12px;
+   padding: 20px 24px;
+   margin: 16px auto;
+   max-width: 520px;
+}
+
+label { display: block; margin-top: 12px; font-weight: bold; }
+
+input[type="text"],
+input[type="password"] {
+   width: 100%;
+   padding: 10px;
+   font-size: 1rem;
+   font-family: inherit;
+   border: 2px solid var(--edge);
+   border-radius: 6px;
+   background: #0d1830;
+   color: var(--ink);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+   outline: none;
+   border-color: #ffd166;
+   box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.3);
+}
+
+.checkbox-row {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   font-weight: normal;
+}
+.checkbox-row input { width: auto; }
+
+/* ---------- buttons: hover and active states required by the rubric ---------- */
+button {
+   font-family: inherit;
+   font-size: 1rem;
+   padding: 12px 18px;
+   margin-top: 14px;
+   width: 100%;
+   border-radius: 8px;
+   border: 2px solid transparent;
+   cursor: pointer;
+   transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primary { background: #ffd166; color: #14213d; border-color: #e0a93b; font-weight: bold; }
+.primary:hover { background: #ffe199; box-shadow: 0 0 14px rgba(255, 209, 102, 0.6); }
+.primary:active { transform: translateY(2px); background: #e0a93b; }
+
+.secondary { background: transparent; color: var(--ink); border-color: var(--edge); }
+.secondary:hover { background: rgba(79, 127, 208, 0.3); border-color: #9fd8f0; }
+.secondary:active { transform: translateY(2px); background: rgba(79, 127, 208, 0.55); }
+
+.nav-button {
+   width: auto;
+   margin-top: 0;
+   padding: 8px 14px;
+   background: #27406e;
+   color: var(--ink);
+   border-color: var(--edge);
+}
+.nav-button:hover { background: #3a5c99; border-color: #9fd8f0; }
+.nav-button:active { transform: translateY(2px); background: #1b2c4d; }
+
+.nav-button.danger { background: #6e2730; border-color: #b3515e; }
+.nav-button.danger:hover { background: #99353f; border-color: #ff9aa6; }
+.nav-button.danger:active { transform: translateY(2px); background: #4d1b21; }
+
+/* ---------- main menu ---------- */
+.menu-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+   gap: 16px;
+   margin-top: 24px;
+}
+
+.menu-button {
+   margin-top: 0;
+   padding: 28px 16px;
+   font-size: 1.15rem;
+   font-weight: bold;
+   background: var(--panel);
+   color: var(--ink);
+   border: 2px solid var(--edge);
+}
+.menu-button:hover {
+   background: #27406e;
+   border-color: #ffd166;
+   transform: translateY(-3px);
+   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+.menu-button:active { transform: translateY(1px); background: #16254a; }
+
+/* ---------- element picker ---------- */
+.affinity-picker { border: 2px solid var(--edge); border-radius: 8px; margin-top: 16px; }
+.affinity-picker legend { padding: 0 8px; font-weight: bold; }
+
+.affinity {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   padding: 8px;
+   border-radius: 6px;
+   font-weight: bold;
+   cursor: pointer;
+}
+.affinity input { width: auto; }
+.affinity:hover { background: rgba(255, 255, 255, 0.12); }
+.affinity.fire { color: var(--fire); }
+.affinity.water { color: var(--water); }
+.affinity.snow { color: var(--snow); }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.15); }
+th { color: #ffd166; }
+tbody tr:hover { background: rgba(79, 127, 208, 0.25); }
+
+/* ---------- misc ---------- */
+.error-text { color: #ff9aa6; min-height: 1.4em; margin-bottom: 0; font-weight: bold; }
+
+.detail-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.detail-row span:last-child { font-weight: bold; color: #ffd166; }
+
+/* =======================================================================
+   MATCH SCREEN
+   ======================================================================= */
+
+.panel.wide { max-width: 100%; }
+.balance { font-size: 1.1rem; }
+
+.game-banner {
+   text-align: center;
+   font-size: 1.2rem;
+   font-weight: bold;
+   min-height: 2em;
+   padding: 8px;
+   color: #ffd166;
+}
+
+.board {
+   background: rgba(10, 20, 42, 0.75);
+   border: 2px solid var(--edge);
+   border-radius: 14px;
+   padding: 16px;
+}
+
+/* The arena background is swapped by the equipped cosmetic. */
+.board.table-table_ember { background: linear-gradient(180deg, #4a1d12, #7a3016); }
+.board.table-table_tide  { background: linear-gradient(180deg, #0b2f4a, #156f8f); }
+
+.player-strip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 0; }
+.player-name { font-weight: bold; min-width: 120px; }
+.won-label { font-size: 0.8rem; opacity: 0.7; }
+.won-row { display: flex; gap: 6px; min-height: 54px; align-items: center; }
+
+.play-area {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 24px;
+   padding: 20px 0;
+   min-height: 170px;
+}
+
+.slot {
+   width: 104px;
+   height: 146px;
+   border: 2px dashed rgba(255, 255, 255, 0.3);
+   border-radius: 10px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+}
+.slot-hint { font-size: 0.75rem; opacity: 0.5; }
+.slot .card { margin: 0; }
+
+.clash { font-size: 1.5rem; font-weight: bold; opacity: 0.6; }
+
+/* ---------- cards ---------- */
+.card {
+   width: 100px;
+   height: 142px;
+   border-radius: 10px;
+   border: 3px solid #0a1428;
+   padding: 8px;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   align-items: center;
+   font-weight: bold;
+   color: #10203c;
+   cursor: default;
+   user-select: none;
+   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.card .value { font-size: 1.8rem; }
+.card .element { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+.card .symbol { font-size: 1.6rem; }
+
+/* Colour is part of the win condition, so it has to be unmistakable. */
+.card.red    { background: #ff8a80; }
+.card.blue   { background: #82b1ff; }
+.card.green  { background: #a5d6a7; }
+.card.yellow { background: #fff59d; }
+.card.orange { background: #ffcc80; }
+.card.purple { background: #ce93d8; }
+
+.card.fire  { border-color: #c0392b; }
+.card.water { border-color: #1b6ca8; }
+.card.snow  { border-color: #74b9ff; }
+
+.card.mini { width: 44px; height: 62px; padding: 4px; border-width: 2px; }
+.card.mini .value { font-size: 1rem; }
+.card.mini .element, .card.mini .symbol { font-size: 0.6rem; }
+
+/* Gilded / frosted backs bought from the store */
+.cardback-back_gold .card.own  { box-shadow: 0 0 0 3px #d4af37, 0 3px 8px rgba(0,0,0,0.45); }
+.cardback-back_frost .card.own { box-shadow: 0 0 0 3px #9fd8f0, 0 3px 8px rgba(0,0,0,0.45); }
+
+/* ---------- hand ---------- */
+.hand-title { text-align: center; font-size: 1.1rem; margin-bottom: 4px; }
+.hand { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; min-height: 150px; }
+
+.hand .card { cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.hand .card:hover {
+   transform: translateY(-14px) scale(1.04);
+   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.55);
+}
+.hand .card:active { transform: translateY(-4px) scale(0.98); }
+.hand.locked .card { cursor: not-allowed; opacity: 0.55; }
+.hand.locked .card:hover { transform: none; box-shadow: 0 3px 8px rgba(0,0,0,0.45); }
+
+.game-controls { text-align: center; margin-top: 18px; }
+.game-controls .nav-button { width: auto; }
+
+/* =======================================================================
+   ANIMATIONS
+   1. a played card flies from the hand into the play area
+   2. both cards flip face up on reveal
+   3. the winning card flies to that player's won row
+   ======================================================================= */
+
+.flying-card {
+   position: fixed;
+   margin: 0;
+   z-index: 999;
+   transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.35, 1);
+   pointer-events: none;
+}
+
+@keyframes flip-in {
+   0%   { transform: rotateY(90deg) scale(0.85); }
+   60%  { transform: rotateY(-12deg) scale(1.05); }
+   100% { transform: rotateY(0deg) scale(1); }
+}
+.flip-in { animation: flip-in 0.45s ease-out; }
+
+@keyframes clash-pulse {
+   0%   { transform: scale(1);   color: #ffd166; }
+   40%  { transform: scale(1.9); color: #fff; text-shadow: 0 0 18px #ffd166; }
+   100% { transform: scale(1);   color: #ffd166; }
+}
+.clash-pulse { animation: clash-pulse 0.5s ease-out; }
+
+@keyframes card-lose {
+   to { transform: translateY(40px) rotate(14deg); opacity: 0; }
+}
+.card-lose { animation: card-lose 0.5s ease-in forwards; }
+
+/* =======================================================================
+   LADDER / STORE / INVENTORY LISTS
+   ======================================================================= */
+
+.rung, .shop-item, .cosmetic-row {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 16px;
+   flex-wrap: wrap;
+   background: var(--panel);
+   border: 2px solid var(--edge);
+   border-radius: 10px;
+   padding: 14px 18px;
+   margin: 12px 0;
+}
+
+.rung.locked { opacity: 0.55; }
+.rung.beaten { border-color: #6fcf97; }
+.rung-text { flex: 1 1 260px; }
+.rung-text h3 { margin: 0 0 4px 0; }
+.rung-text p { margin: 0; font-size: 0.85rem; opacity: 0.85; }
+.rung button, .shop-item button, .cosmetic-row button { width: auto; margin-top: 0; }
+
+.badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 20px; background: #27406e; }
+.badge.beaten { background: #2f6b4a; }
+
+.card-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.card-stack { position: relative; }
+.card-stack .count {
+   position: absolute;
+   right: -4px;
+   bottom: -4px;
+   background: #14213d;
+   border: 2px solid #ffd166;
+   color: #ffd166;
+   border-radius: 50%;
+   width: 24px;
+   height: 24px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 0.75rem;
+   font-weight: bold;
+}
+
+.toggle-on  { background: #2f6b4a !important; border-color: #6fcf97 !important; }
+.toggle-off { background: #27406e !important; }

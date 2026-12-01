@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Element Duel</title>
+   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314213d'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23ffd166'%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+   <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Top bar: hidden while logged out, so no game content shows on the login screen -->
+<header id="topbar" class="hidden">
+   <span id="topbar-user"></span>
+   <div class="topbar-buttons">
+      <button id="btn-menu" class="nav-button">Main Menu</button>
+      <button id="btn-logout" class="nav-button danger">Log Out</button>
+   </div>
+</header>
+
+<main>
+
+   <!-- ============ LOGIN ============ -->
+   <section id="screen-login" class="screen">
+      <h1>Element Duel</h1>
+      <p class="tagline">Fire melts Snow. Snow freezes Water. Water douses Fire.</p>
+
+      <form id="form-login" class="panel">
+         <h2>Log In</h2>
+
+         <label for="login-username">Username</label>
+         <input type="text" id="login-username" autocomplete="off">
+
+         <label for="login-password">Password</label>
+         <input type="password" id="login-password">
+
+         <label class="checkbox-row">
+            <input type="checkbox" id="remember-username">
+            Remember my username
+         </label>
+
+         <button type="submit" class="primary">Log In</button>
+         <button type="button" id="btn-show-signup" class="secondary">Create Account</button>
+
+         <p id="login-error" class="error-text"></p>
+      </form>
+   </section>
+
+   <!-- ============ CREATE ACCOUNT ============ -->
+   <section id="screen-signup" class="screen hidden">
+      <h1>New Duelist</h1>
+
+      <form id="form-signup" class="panel">
+         <h2>Create Account</h2>
+
+         <label for="signup-username">Username</label>
+         <input type="text" id="signup-username" autocomplete="off">
+
+         <label for="signup-password">Password</label>
+         <input type="password" id="signup-password">
+
+         <fieldset class="affinity-picker">
+            <legend>Choose your starting element</legend>
+            <label class="affinity fire">
+               <input type="radio" name="affinity" value="fire"> Fire
+            </label>
+            <label class="affinity water">
+               <input type="radio" name="affinity" value="water"> Water
+            </label>
+            <label class="affinity snow">
+               <input type="radio" name="affinity" value="snow"> Snow
+            </label>
+         </fieldset>
+         <p class="hint">Your starting deck is weighted toward this element. It is saved to your account.</p>
+
+         <button type="submit" class="primary">Create Account</button>
+         <button type="button" id="btn-back-to-login" class="secondary">Back to Log In</button>
+
+         <p id="signup-error" class="error-text"></p>
+      </form>
+   </section>
+
+   <!-- ============ MAIN MENU ============ -->
+   <section id="screen-menu" class="screen hidden">
+      <h1>Main Menu</h1>
+      <div class="menu-grid">
+         <button class="menu-button" data-screen="screen-ladder">Ladder Battle</button>
+         <button class="menu-button" data-screen="screen-pvp">Live Battle</button>
+         <button class="menu-button" data-screen="screen-leaderboard">Leaderboards</button>
+         <button class="menu-button" data-screen="screen-account">Account Details</button>
+         <button class="menu-button" data-screen="screen-inventory">Inventory</button>
+         <button class="menu-button" data-screen="screen-store">Store</button>
+      </div>
+   </section>
+
+   <!-- ============ ACCOUNT DETAILS ============ -->
+   <section id="screen-account" class="screen hidden">
+      <h1>Account Details</h1>
+      <div id="account-details" class="panel"></div>
+   </section>
+
+   <!-- ============ LEADERBOARD ============ -->
+   <section id="screen-leaderboard" class="screen hidden">
+      <h1>Leaderboards</h1>
+      <div class="panel">
+         <table id="leaderboard-table">
+            <thead>
+               <tr><th>Rank</th><th>Player</th><th>Ladder Wins</th><th>Live Wins</th><th>Total</th></tr>
+            </thead>
+            <tbody></tbody>
+         </table>
+      </div>
+   </section>
+
+   <!-- ============ LADDER ============ -->
+   <section id="screen-ladder" class="screen hidden">
+      <h1>Ladder Battle</h1>
+      <p class="tagline">Beat each opponent to unlock the next. Your own collection is your deck.</p>
+      <div id="ladder-list"></div>
+   </section>
+
+   <!-- ============ LIVE BATTLE LOBBY ============ -->
+   <section id="screen-pvp" class="screen hidden">
+      <h1>Live Battle</h1>
+      <div class="panel">
+         <p>Both players use the same standard deck, so nothing you buy gives you an edge here.</p>
+         <p id="pvp-status">Not searching.</p>
+         <button id="btn-find-match" class="primary">Find Opponent</button>
+         <button id="btn-cancel-search" class="secondary hidden">Cancel</button>
+      </div>
+   </section>
+
+   <!-- ============ THE MATCH ============ -->
+   <section id="screen-game" class="screen hidden">
+      <div id="game-banner" class="game-banner"></div>
+
+      <div class="board">
+         <div class="player-strip">
+            <span class="player-name" id="opp-name">Opponent</span>
+            <span class="won-label">won:</span>
+            <div class="won-row" id="opp-won"></div>
+         </div>
+
+         <div class="play-area" id="play-area">
+            <div class="slot" id="slot-opp"><span class="slot-hint">opponent</span></div>
+            <div class="clash" id="clash">VS</div>
+            <div class="slot" id="slot-you"><span class="slot-hint">you</span></div>
+         </div>
+
+         <div class="player-strip">
+            <span class="player-name" id="you-name">You</span>
+            <span class="won-label">won:</span>
+            <div class="won-row" id="you-won"></div>
+         </div>
+      </div>
+
+      <h2 class="hand-title">Your hand</h2>
+      <div class="hand" id="hand"></div>
+
+      <div class="game-controls">
+         <button id="btn-forfeit" class="nav-button danger">Forfeit / Leave Match</button>
+      </div>
+   </section>
+
+   <!-- ============ INVENTORY ============ -->
+   <section id="screen-inventory" class="screen hidden">
+      <h1>Inventory</h1>
+      <div class="panel wide">
+         <h2>Cosmetics</h2>
+         <p class="hint">Only items you own can be switched on. Settings are saved to your account.</p>
+         <div id="cosmetic-list"></div>
+      </div>
+      <div class="panel wide">
+         <h2>Card Collection (<span id="card-count">0</span>)</h2>
+         <div class="card-grid" id="collection-grid"></div>
+      </div>
+   </section>
+
+   <!-- ============ STORE ============ -->
+   <section id="screen-store" class="screen hidden">
+      <h1>Store</h1>
+      <div class="panel wide">
+         <p class="balance">Balance: <strong id="store-coins">0</strong> coins</p>
+         <h2>Card Packs</h2>
+         <p class="hint">Cards go into your ladder collection. They do not affect Live Battle.</p>
+         <div id="pack-list"></div>
+         <h2>Cosmetics</h2>
+         <div id="cosmetic-shop"></div>
+         <p id="store-message" class="error-text"></p>
+      </div>
+   </section>
+
+</main>
+
+<script src="js/game.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
