@@ -1,7 +1,13 @@
 // game.js - the match screen: drawing cards, the three animations, and the
 // polling loop that keeps a live battle in step with the other player.
 
-const ELEMENT_SYMBOL = { fire: "🔥", water: "💧", snow: "❄" };
+// Simple coloured shapes rather than emoji, so every element reads the same
+// on every machine: a triangle for fire, a circle for water, a diamond for snow.
+const ELEMENT_SHAPE = {
+   fire:  '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 22,21 2,21" fill="#d93a1b"/></svg>',
+   water: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#1565c0"/></svg>',
+   snow:  '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 22,12 12,22 2,12" fill="#4fb3dd"/></svg>'
+};
 
 let currentMatch = null;   // last match view the server sent us
 let pollTimer = null;      // the live-battle polling loop
@@ -15,7 +21,7 @@ function cardElement(card, extraClass) {
    div.innerHTML =
       '<span class="element">' + card.element + '</span>' +
       '<span class="value">' + card.value + '</span>' +
-      '<span class="symbol">' + ELEMENT_SYMBOL[card.element] + '</span>';
+      '<span class="symbol">' + ELEMENT_SHAPE[card.element] + '</span>';
    div.dataset.cardId = card.id;
    return div;
 }
