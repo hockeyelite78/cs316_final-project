@@ -316,7 +316,7 @@ tbody tr:hover { background: rgba(79, 127, 208, 0.25); }
 .card .symbol { line-height: 0; }
 .card .symbol svg { width: 30px; height: 30px; display: block; }
 
-/* Colour is part of the win condition, so it has to be unmistakable. */
+/* Color is part of the win condition, so it has to be unmistakable. */
 .card.red    { background: #ff8a80; }
 .card.blue   { background: #82b1ff; }
 .card.green  { background: #a5d6a7; }

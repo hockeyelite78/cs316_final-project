@@ -59,10 +59,10 @@ function tacticianPick(hand, opponentWon, ownWon) {
       }
    }
 
-   // 3. Nothing to go on yet: prefer a card in a colour we do not already hold,
-   //    since colour variety is what the win condition actually needs.
-   const heldColours = new Set(ownWon.map(card => card.color));
-   const fresh = hand.filter(card => !heldColours.has(card.color));
+   // 3. Nothing to go on yet: prefer a card in a color we do not already hold,
+   //    since color variety is what the win condition actually needs.
+   const heldColors = new Set(ownWon.map(card => card.color));
+   const fresh = hand.filter(card => !heldColors.has(card.color));
    return brawlerPick(fresh.length > 0 ? fresh : hand);
 }
 
