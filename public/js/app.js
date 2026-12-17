@@ -189,11 +189,11 @@ async function handleLogout() {
 
 async function renderAccount() {
    const box = document.getElementById("account-details");
-   box.innerHTML = "Loading\u2026";
+   box.innerHTML = "Loading...";
 
    // Rank comes from the same live leaderboard data, fetched fresh so the
    // number is current rather than whatever it was last time.
-   let rank = "\u2014";
+   let rank = "unranked";
    try {
       const data = await api("/api/leaderboard");
       const mine = data.leaderboard.find(row => row.username === account.username);
@@ -234,7 +234,7 @@ async function renderAccount() {
 
 async function loadLeaderboard() {
    const body = document.querySelector("#leaderboard-table tbody");
-   body.innerHTML = "<tr><td colspan='5'>Loading…</td></tr>";
+   body.innerHTML = "<tr><td colspan='5'>Loading...</td></tr>";
 
    try {
       const data = await api("/api/leaderboard");
@@ -272,6 +272,7 @@ document.getElementById("btn-menu").addEventListener("click", async () => {
 });
 
 document.getElementById("btn-find-match").addEventListener("click", findMatch);
+document.getElementById("btn-add-coins").addEventListener("click", addTestCoins);
 document.getElementById("btn-cancel-search").addEventListener("click", cancelSearch);
 document.getElementById("btn-forfeit").addEventListener("click", async () => {
    if (await leaveAnyMatch()) showScreen("screen-menu");

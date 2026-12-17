@@ -4,7 +4,7 @@
 
 async function loadLadder() {
    const list = document.getElementById("ladder-list");
-   list.innerHTML = "Loading…";
+   list.innerHTML = "Loading...";
 
    try {
       const data = await api("/api/ladder");
@@ -21,7 +21,7 @@ async function loadLadder() {
             (rung.beaten ? '<span class="badge beaten">beaten</span>'
                          : rung.unlocked ? '<span class="badge">next</span>'
                                          : '<span class="badge">locked</span>') +
-            "</h3><p>" + rung.blurb + " — " + rung.reward + " coins for a win</p>";
+            "</h3><p>" + rung.blurb.replace(/\.$/, "") + ". Worth " + rung.reward + " coins for a win</p>";
          row.appendChild(text);
 
          const button = document.createElement("button");
@@ -54,7 +54,7 @@ let searchTimer = null;
 async function findMatch() {
    document.getElementById("btn-find-match").classList.add("hidden");
    document.getElementById("btn-cancel-search").classList.remove("hidden");
-   document.getElementById("pvp-status").textContent = "Looking for an opponent…";
+   document.getElementById("pvp-status").textContent = "Looking for an opponent...";
 
    try {
       const data = await api("/api/pvp/queue", "POST");
@@ -111,32 +111,37 @@ async function loadStore() {
       document.getElementById("store-coins").textContent = data.coins;
 
       for (const item of data.packs) {
-         packList.appendChild(shopRow(item, false, data.coins));
+         packList.appendChild(shopRow(item, false, false));
       }
       for (const item of data.cosmetics) {
-         packList.parentNode;
-         cosmeticShop.appendChild(shopRow(item, data.owned.includes(item.id), data.coins));
+         const owned = data.owned.includes(item.id);
+         const equipped = data.equipped[item.slot] === item.id;
+         cosmeticShop.appendChild(shopRow(item, owned, equipped));
       }
    } catch (err) {
       document.getElementById("store-message").textContent = err.message;
    }
 }
 
-function shopRow(item, owned, coins) {
+function shopRow(item, owned, equipped) {
    const row = document.createElement("div");
    row.className = "shop-item";
 
    const text = document.createElement("div");
    text.className = "rung-text";
-   text.innerHTML = "<h3>" + item.name + "</h3><p>" + item.description +
-                    " — " + item.price + " coins</p>";
+   // Descriptions already end in a full stop, so trim it before adding ours.
+   const blurb = item.description.replace(/\.$/, "");
+   text.innerHTML = "<h3>" + item.name + "</h3><p>" + blurb +
+                    (owned ? ". Owned" : ". Costs " + item.price + " coins") + "</p>";
    row.appendChild(text);
 
    const button = document.createElement("button");
    if (owned) {
-      button.className = "secondary";
-      button.textContent = "Owned";
-      button.disabled = true;
+      // Already bought, so the button switches it on or off instead. Items
+      // that share a slot replace each other, so owning several is fine.
+      button.className = "nav-button " + (equipped ? "toggle-on" : "toggle-off");
+      button.textContent = equipped ? "Equipped (click to remove)" : "Equip";
+      button.addEventListener("click", () => toggleFromStore(item.id));
    } else {
       button.className = "primary";
       button.textContent = "Buy";
@@ -144,6 +149,40 @@ function shopRow(item, owned, coins) {
    }
    row.appendChild(button);
    return row;
+}
+
+async function toggleFromStore(itemId) {
+   try {
+      const data = await api("/api/inventory/equip", "POST", { itemId: itemId });
+      account = data.account;
+      loadStore();
+   } catch (err) {
+      alert(err.message);
+   }
+}
+
+// TEST ONLY: hands the account coins so the store can be tried out without
+// first winning matches.
+async function addTestCoins() {
+   const message = document.getElementById("store-message");
+   const amount = Number(document.getElementById("test-coin-amount").value);
+
+   if (!Number.isInteger(amount) || amount < 1) {
+      alert("Enter a whole number of coins, 1 or more.");
+      return;
+   }
+
+   try {
+      const data = await api("/api/test/coins", "POST", { amount: amount });
+      account = data.account;
+      updateTopbar();
+      await loadStore();
+
+      message.style.color = "#6fcf97";
+      message.textContent = "Added " + amount + " test coins. Balance is now " + account.coins + ".";
+   } catch (err) {
+      alert(err.message);
+   }
 }
 
 async function buyItem(itemId) {
@@ -155,15 +194,15 @@ async function buyItem(itemId) {
       account = data.account;
       updateTopbar();
 
+      await loadStore();
+
+      message.style.color = "#6fcf97";
       if (data.gained.length > 0) {
-         message.style.color = "#6fcf97";
          message.textContent = "You got: " + data.gained.map(c =>
             c.element + " " + c.value + " (" + c.color + ")").join(", ");
       } else {
-         message.style.color = "#6fcf97";
-         message.textContent = "Purchased. Switch it on in your Inventory.";
+         message.textContent = "Purchased. Use the Equip button here, or your Inventory.";
       }
-      loadStore();
    } catch (err) {
       message.style.color = "#ff9aa6";
       // Alerting as well, because the rubric asks for an alert when a player
@@ -178,7 +217,7 @@ async function buyItem(itemId) {
 async function loadInventory() {
    const grid = document.getElementById("collection-grid");
    const cosmetics = document.getElementById("cosmetic-list");
-   grid.innerHTML = "Loading…";
+   grid.innerHTML = "Loading...";
    cosmetics.innerHTML = "";
 
    try {
@@ -213,7 +252,7 @@ async function loadInventory() {
          const text = document.createElement("div");
          text.className = "rung-text";
          text.innerHTML = "<h3>" + item.name + "</h3><p>" +
-            (item.owned ? item.description : "Locked — buy it in the Store.") + "</p>";
+            (item.owned ? item.description : "Locked. Buy it in the Store.") + "</p>";
          row.appendChild(text);
 
          const button = document.createElement("button");

@@ -452,3 +452,42 @@ tbody tr:hover { background: rgba(79, 127, 208, 0.25); }
 
 .toggle-on  { background: #2f6b4a !important; border-color: #6fcf97 !important; }
 .toggle-off { background: #27406e !important; }
+
+/* =======================================================================
+   TEST PANEL - marking aid, clearly separated from the real store
+   ======================================================================= */
+
+.test-panel {
+   border: 3px dashed #ffb347;
+   background: rgba(60, 38, 8, 0.85);
+}
+.test-panel h2 { color: #ffb347; }
+
+.test-warning {
+   display: inline-block;
+   background: #a8300f;
+   color: #fff;
+   font-weight: bold;
+   letter-spacing: 1px;
+   padding: 6px 12px;
+   border-radius: 6px;
+   margin: 0 0 8px 0;
+}
+
+.test-panel input[type="number"] {
+   width: 100%;
+   padding: 10px;
+   font-size: 1rem;
+   font-family: inherit;
+   border: 2px solid #ffb347;
+   border-radius: 6px;
+   background: #2a1a05;
+   color: var(--ink);
+}
+.test-panel input[type="number"]:focus {
+   outline: none;
+   box-shadow: 0 0 0 3px rgba(255, 179, 71, 0.4);
+}
+.test-panel button { border-color: #ffb347; }
+.test-panel button:hover { background: rgba(255, 179, 71, 0.3); border-color: #ffd166; }
+.test-panel button:active { transform: translateY(2px); background: rgba(255, 179, 71, 0.55); }

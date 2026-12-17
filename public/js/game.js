@@ -1,7 +1,7 @@
 // game.js - the match screen: drawing cards, the three animations, and the
 // polling loop that keeps a live battle in step with the other player.
 
-const ELEMENT_SYMBOL = { fire: "▲", water: "●", snow: "❄" };
+const ELEMENT_SYMBOL = { fire: "🔥", water: "💧", snow: "❄" };
 
 let currentMatch = null;   // last match view the server sent us
 let pollTimer = null;      // the live-battle polling loop
@@ -58,8 +58,8 @@ function renderMatch(view) {
    const banner = document.getElementById("game-banner");
    if (view.status === "active") {
       banner.textContent = view.you.hasPicked
-         ? "Waiting for " + view.opponent.name + "…"
-         : "Round " + view.round + " — choose a card";
+         ? "Waiting for " + view.opponent.name + "..."
+         : "Round " + view.round + ": choose a card";
    }
 
    // Apply the equipped arena cosmetic.
@@ -128,7 +128,7 @@ async function playRevealAnimation(result, mySeat) {
                 (mySeat === "p2" && result.outcome === "b");
 
    if (result.outcome === "tie") {
-      document.getElementById("game-banner").textContent = "Tie — nobody takes the round.";
+      document.getElementById("game-banner").textContent = "Tie. Nobody takes the round.";
       document.querySelector("#slot-you .card").classList.add("card-lose");
       revealed.classList.add("card-lose");
    } else if (iWon) {
@@ -198,7 +198,7 @@ async function playCard(card, element) {
          endMatch(result.match);
       } else if (result.match.you.hasPicked) {
          document.getElementById("game-banner").textContent =
-            "Waiting for " + result.match.opponent.name + "…";
+            "Waiting for " + result.match.opponent.name + "...";
       }
    } catch (err) {
       document.getElementById("game-banner").textContent = err.message;
@@ -247,7 +247,7 @@ async function pollMatch() {
       // A failed poll usually means OUR connection dropped. Say so rather
       // than silently freezing.
       document.getElementById("game-banner").textContent =
-         "Connection problem — trying to reconnect…";
+         "Connection problem. Trying to reconnect...";
    }
 }
 
@@ -268,7 +268,7 @@ function endMatch(view) {
    const banner = document.getElementById("game-banner");
 
    if (view.status === "disrupted") {
-      banner.textContent = "Match disrupted — a player lost connection. " +
+      banner.textContent = "Match disrupted: a player lost connection. " +
                            "This match counts for neither player.";
    } else if (view.reason === "forfeit" && view.youWon) {
       banner.textContent = "Your opponent forfeited. You win!";

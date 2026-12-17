@@ -449,7 +449,8 @@ app.get("/api/store", requireLogin, (req, res) => {
       packs: store.CARD_PACKS,
       cosmetics: store.COSMETICS,
       coins: req.account.coins,
-      owned: req.account.cosmetics.owned
+      owned: req.account.cosmetics.owned,
+      equipped: req.account.cosmetics.equipped
    });
 });
 
@@ -488,6 +489,25 @@ app.post("/api/store/buy", requireLogin, (req, res) => {
       account: storage.publicAccount(account),
       gained: gained.map(cards.cardFromId)
    });
+});
+
+// ---------------------------------------------------------------------------
+// TEST ONLY. This endpoint hands out coins so the store and inventory can be
+// marked without having to win matches first. Remove it for any real use.
+app.post("/api/test/coins", requireLogin, (req, res) => {
+   const amount = Math.floor(Number(req.body.amount));
+
+   if (!Number.isFinite(amount) || amount < 1 || amount > 100000) {
+      return res.status(400).json({ error: "Enter a whole number between 1 and 100000." });
+   }
+
+   req.account.coins = req.account.coins + amount;
+   try {
+      storage.saveAccount(req.account);
+   } catch (err) {
+      return res.status(500).json({ error: "Could not save the coins. Try again." });
+   }
+   res.json({ account: storage.publicAccount(req.account) });
 });
 
 // ===========================================================================
