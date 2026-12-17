@@ -331,7 +331,9 @@ tbody tr:hover { background: rgba(79, 127, 208, 0.25); }
 .card.mini { width: 44px; height: 62px; padding: 4px; border-width: 2px; }
 .card.mini .value { font-size: 1rem; }
 .card.mini .element { font-size: 0.6rem; }
-.card.mini .symbol svg { width: 14px; height: 14px; }
+.card.mini .symbol svg { width: 16px; height: 16px; }
+/* The snowflake is drawn with strokes, which go spindly when shrunk. */
+.card.mini .symbol svg { stroke-width: 2.8px; }
 
 /* Gilded / frosted backs bought from the store. These have to be obviously
    different at a glance, not a subtle tint. */
