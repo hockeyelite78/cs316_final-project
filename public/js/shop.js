@@ -185,11 +185,18 @@ async function loadInventory() {
       const data = await api("/api/inventory");
       document.getElementById("card-count").textContent = data.totalCards;
 
+      // Show the equipped card back here too, so toggling it has an effect
+      // you can see immediately instead of only once a match starts.
+      grid.className = "card-grid";
+      if (account.cosmetics.equipped.cardback) {
+         grid.classList.add("cardback-" + account.cosmetics.equipped.cardback);
+      }
+
       grid.innerHTML = "";
       for (const entry of data.cards) {
          const stack = document.createElement("div");
          stack.className = "card-stack";
-         stack.appendChild(cardElement(entry.card, "mini"));
+         stack.appendChild(cardElement(entry.card, "mini own"));
          if (entry.count > 1) {
             const count = document.createElement("span");
             count.className = "count";
